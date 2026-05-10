@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SSC CGL MOCK TEST (ONE WORD SUBSTITUTION)</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+}
+.header{
+  text-align:center;
+  padding:15px;
+  background:#dc2626;
+  font-size:20px;
+  font-weight:bold;
+}
+.main{
+  display:flex;
+  flex-wrap:wrap;
+  width:95%;
+  margin:auto;
+}
+.left{ flex:2; }
+.right{ flex:1; }
+
+.card{
+  background:#111827;
+  padding:15px;
+  border-radius:12px;
+  margin:10px;
+  box-shadow:0 0 15px rgba(0,0,0,.3);
+}
+
+.option{
+  padding:12px;
+  margin:8px 0;
+  border-radius:8px;
+  background:#1f2937;
+  cursor:pointer;
+  transition:.2s;
+}
+.option:hover{ background:#374151; }
+
+.selected{ background:#2563eb !important; }
+.correct{ background:#16a34a !important; }
+.wrong{ background:#dc2626 !important; }
+
+button{
+  padding:10px 14px;
+  margin:5px;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  color:white;
+}
+.primary{ background:#2563eb; }
+.danger{ background:#dc2626; }
+.submit{ background:#16a34a; }
+.info{ background:#7c3aed; }
+.orange{ background:#f59e0b; color:black; }
+.gray{ background:#475569; }
+
+.qbtn{
+  width:40px;
+  height:40px;
+  margin:4px;
+  border:none;
+  border-radius:6px;
+  background:#374151;
+  color:white;
+  cursor:pointer;
+}
+.attempted{ background:#f59e0b !important; }
+
+.rightAnswer{
+  background:#16a34a !important;
+}
+
+.wrongAnswer{
+  background:#dc2626 !important;
+}
+
+.hiddenPanel{
+  display:none;
+}
+
+.timer{
+  color:#facc15;
+  font-size:18px;
+  font-weight:bold;
+}
+
+#infoBox{
+  display:none;
+  margin-top:18px;
+  padding:15px;
+  border-radius:10px;
+  background:#0f172a;
+  border:1px solid #334155;
+  line-height:1.7;
+}
+
+ul{ padding-left:20px; }
+
+@media(max-width:768px){
+  .main{ flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">SSC CGL MOCK TEST (ONE WORD SUBSTITUTION)</div>
+
+<div style="text-align:center;padding:10px;">
+⏱ Time Left: <span id="timer" class="timer">30:00</span>
+</div>
+
+<div class="main">
+
+  <div class="left">
+    <div class="card">
+
+      <h3 id="question"></h3>
+      <div id="options"></div>
+
+      <button class="primary" onclick="nextQ()">Save & Next</button>
+      <button class="danger" onclick="clearAns()">Clear</button>
+      <button class="submit" onclick="submitQuiz()">Submit</button>
+      <button class="info" onclick="showQuestionMeaning()">Meaning of Question</button>
+      <button class="orange" onclick="showOptionMeaning()">Option Meaning</button>
+      <button class="gray" onclick="hideInfo()">Hide Meaning</button>
+
+      <div id="infoBox"></div>
+      <div id="result"></div>
+
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <h3>Questions</h3>
+
+      <button class="primary" onclick="togglePanel()">Show / Hide Panel</button>
+
+      <p id="stats">Attempted: 0 / 0</p>
+
+      <div id="panel"></div>
+    </div>
+  </div>
+
+</div>
+
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="submitSound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<script>
+ 
+let questions = [
+
+{
+q:"A short section (as of a book) that leads to or explains the main part.",
+opt:["Foreword","Conclusion","Postscript","Paraphrase"],
+ans:"Foreword",
+
+explainQ:"Matlab kitab ya kisi writing ka chhota introductory part jo main content se pehle aata hai aur uska intro deta hai.",
+
+optMeaning:{
+Foreword:"Book ke starting me likha gaya introduction",
+Conclusion:"Antim nishkarsh",
+Postscript:"Letter ya text ke end me extra note",
+Paraphrase:"Apne shabdon me dobara likhna"
+},
+
+ansExplain:"Correct answer Foreword hai kyunki ye book ke beginning me introduction ke roop me hota hai."
+},
+
+{
+q:"Choice between two unsatisfactory alternatives.",
+opt:["Dilemma","Problem","Confusion","Difficulty"],
+ans:"Dilemma",
+
+explainQ:"Matlab do bure ya difficult options me se kisi ek ko choose karne ki majboori.",
+
+optMeaning:{
+Dilemma:"Do mushkil options me choice",
+Problem:"Samasya",
+Confusion:"Ulajhan",
+Difficulty:"Kathinai"
+},
+
+ansExplain:"Correct answer Dilemma hai kyunki jab do unsatisfactory choices ho aur ek choose karna pade, use dilemma kehte hain."
+},
+
+{
+q:"An exclusive group of people with a common purpose.",
+opt:["Oblique","Pique","Clique","Antique"],
+ans:"Clique",
+
+explainQ:"Matlab ek chhota exclusive group jisme kuch log apne common purpose ya interest ke liye jude hote hain.",
+
+optMeaning:{
+Oblique:"Tedha ya indirect",
+Pique:"Interest ya irritation",
+Clique:"Exclusive closed group",
+Antique:"Purani valuable cheez"
+},
+
+ansExplain:"Correct answer Clique hai kyunki close exclusive group ko clique bolte hain."
+},
+
+{
+q:"An instrument for viewing distant objects in space.",
+opt:["Microscope","Spectrograph","Telescope","Binoculars"],
+ans:"Telescope",
+
+explainQ:"Matlab aisa instrument jisse door ke objects, especially planets aur stars dekhe jaate hain.",
+
+optMeaning:{
+Microscope:"Chhoti cheezein bada karke dekhne ka instrument",
+Spectrograph:"Light spectrum analyse karne ka instrument",
+Telescope:"Door space objects dekhne ka instrument",
+Binoculars:"Door ki cheezein dekhne wala optical device"
+},
+
+ansExplain:"Correct answer Telescope hai kyunki space me distant objects dekhne ke liye telescope use hota hai."
+},
+
+{
+q:"Awkward in movement or manner.",
+opt:["Alert","Imbalanced","Clumsy","Clownish"],
+ans:"Clumsy",
+
+explainQ:"Matlab chalne-phirne ya kaam karne me awkward, careless ya anadi hona.",
+
+optMeaning:{
+Alert:"Satark",
+Imbalanced:"Asantulit",
+Clumsy:"Anadi ya awkward movement wala",
+Clownish:"Joker jaisa funny"
+},
+
+ansExplain:"Correct answer Clumsy hai kyunki awkward in movement ko clumsy bolte hain."
+},
+
+{
+q:"A person who is trained to travel in a spacecraft.",
+opt:["Astronaut","Anthropologist","Alchemist","Curator"],
+ans:"Astronaut",
+
+explainQ:"Matlab wo vyakti jo spacecraft me travel karne ke liye specially trained hota hai.",
+
+optMeaning:{
+Astronaut:"Space me travel karne wala trained person",
+Anthropologist:"Human society ka study karne wala",
+Alchemist:"Purane time ka chemical experimenter",
+Curator:"Museum ya collection manager"
+},
+
+ansExplain:"Correct answer Astronaut hai kyunki spacecraft me travel karne wale trained person ko astronaut bolte hain."
+},
+
+{
+q:"Failing to give proper care and attention.",
+opt:["Lax","Cautious","Wild","Provident"],
+ans:"Lax",
+
+explainQ:"Matlab dhyan aur care na dena, careless ya loose hona.",
+
+optMeaning:{
+Lax:"Careless ya dheela",
+Cautious:"Savdhan",
+Wild:"Jungli ya uncontrolled",
+Provident:"Future ke liye planning karne wala"
+},
+
+ansExplain:"Correct answer Lax hai kyunki proper attention na dene ko lax attitude bolte hain."
+},
+
+{
+q:"A false idea or belief.",
+opt:["Reticence","Atrophy","Fallacy","Entropy"],
+ans:"Fallacy",
+
+explainQ:"Matlab galat soch, bhram ya false belief.",
+
+optMeaning:{
+Reticence:"Kam bolna / reserve rehna",
+Atrophy:"Kamzor ya shrink ho jana",
+Fallacy:"False belief ya galat idea",
+Entropy:"Disorder ya randomness"
+},
+
+ansExplain:"Correct answer Fallacy hai kyunki false idea ya wrong belief ko fallacy bolte hain."
+},
+
+{
+q:"That which cannot be conquered.",
+opt:["Invisible","Indelible","Ineffable","Invincible"],
+ans:"Invincible",
+
+explainQ:"Matlab jise haraya ya jeeta na ja sake.",
+
+optMeaning:{
+Invisible:"Jo dikhai na de",
+Indelible:"Jo mitaya na ja sake",
+Ineffable:"Jo shabdon me bataya na ja sake",
+Invincible:"Jise haraya na ja sake"
+},
+
+ansExplain:"Correct answer Invincible hai kyunki unconquerable cheez ya vyakti ko invincible bolte hain."
+},
+
+{
+q:"In Indian mythology, most of the Asuras wish to be never able to die.",
+opt:["Invincible","Impervious","Invisible","Immortal"],
+ans:"Immortal",
+
+explainQ:"Matlab Indian mythology me Asur aksar aisa vardaan chahte the ki unki kabhi death na ho.",
+
+optMeaning:{
+Invincible:"Jise haraya na ja sake",
+Impervious:"Jis par asar na ho",
+Invisible:"Jo dikhai na de",
+Immortal:"Jo kabhi na mare"
+},
+
+ansExplain:"Correct answer Immortal hai kyunki never able to die ka meaning hota hai amar hona."
+},
+
+{
+q:"He is an atheist, although he respects everyone's belief. (Meaning of atheist)",
+opt:[
+"One who believes in God",
+"One who believes in nature",
+"One who is extremist",
+"One who does not believe in God"
+],
+ans:"One who does not believe in God",
+
+explainQ:"Matlab wo insaan Bhagwan me belief nahi rakhta, lekin dusron ke beliefs ki respect karta hai.",
+
+optMeaning:{
+"One who believes in God":"Jo Bhagwan me vishwas karta ho",
+"One who believes in nature":"Jo nature ko maanta ho",
+"One who is extremist":"Ati-vichardhara wala vyakti",
+"One who does not believe in God":"Jo Bhagwan me vishwas nahi karta"
+},
+
+ansExplain:"Correct answer ye hai kyunki atheist ka meaning hota hai God me belief na rakhne wala."
+},
+
+{
+q:"The list of subjects to be discussed at a meeting.",
+opt:["Minutes","Objectives","Agenda","Menu"],
+ans:"Agenda",
+
+explainQ:"Matlab meeting me kin topics par baat hogi, unki list.",
+
+optMeaning:{
+Minutes:"Meeting ka written record",
+Objectives:"Goals",
+Agenda:"Discussion topics ki list",
+Menu:"Khaane ki list"
+},
+
+ansExplain:"Correct answer Agenda hai kyunki meeting ke discussion points ko agenda bolte hain."
+},
+
+{
+q:"Cannot be corrected.",
+opt:["Illegible","Incorrigible","Incredible","Ineligible"],
+ans:"Incorrigible",
+
+explainQ:"Matlab jise sudhara na ja sake.",
+
+optMeaning:{
+Illegible:"Jo padha na ja sake",
+Incorrigible:"Jise correct na kiya ja sake",
+Incredible:"Avishwasniya",
+Ineligible:"Jo eligible na ho"
+},
+
+ansExplain:"Correct answer Incorrigible hai kyunki iska meaning hota hai beyond correction."
+},
+
+{
+q:"A written statement made under oath.",
+opt:["Testimony","Affirmation","Affidavit","Statement"],
+ans:"Affidavit",
+
+explainQ:"Matlab kanooni taur par shapath lekar diya gaya written statement.",
+
+optMeaning:{
+Testimony:"Gawahi",
+Affirmation:"Pushti karna",
+Affidavit:"Shapath patra / sworn written statement",
+Statement:"Bayan"
+},
+
+ansExplain:"Correct answer Affidavit hai kyunki oath ke under diya gaya written statement affidavit hota hai."
+},
+
+{
+q:"A period of ten years.",
+opt:["Century","Decade","Biennium","Lustrum"],
+ans:"Decade",
+
+explainQ:"Matlab 10 saal ka samay.",
+
+optMeaning:{
+Century:"100 saal",
+Decade:"10 saal",
+Biennium:"2 saal",
+Lustrum:"5 saal"
+},
+
+ansExplain:"Correct answer Decade hai kyunki ten years = decade."
+},
+
+{
+q:"One who eats a lot.",
+opt:["Chauffeur","Steward","Glutton","Chef"],
+ans:"Glutton",
+
+explainQ:"Matlab aisa vyakti jo bahut zyada khata ho.",
+
+optMeaning:{
+Chauffeur:"Driver",
+Steward:"Seva karne wala / attendant",
+Glutton:"Bahut zyada khane wala",
+Chef:"Cook"
+},
+
+ansExplain:"Correct answer Glutton hai kyunki excessive eater ko glutton bolte hain."
+},
+
+{
+q:"An important person who represents his/her country in a foreign country.",
+opt:["Amateur","Ambassador","Altruist","Anonymous"],
+ans:"Ambassador",
+
+explainQ:"Matlab wo important representative jo apne desh ko kisi dusre country me represent karta hai.",
+
+optMeaning:{
+Amateur:"Beginner / non-professional",
+Ambassador:"Desh ka official representative",
+Altruist:"Dusron ki help karne wala",
+Anonymous:"Jiska naam unknown ho"
+},
+
+ansExplain:"Correct answer Ambassador hai kyunki foreign country me country representative ambassador hota hai."
+},
+
+{
+q:"A person who is unsure about God's existence.",
+opt:["Ignorant","Atheist","Agnostic","Theist"],
+ans:"Agnostic",
+
+explainQ:"Matlab aisa vyakti jo sure nahi hai ki God exist karte hain ya nahi.",
+
+optMeaning:{
+Ignorant:"Anjaan / unaware",
+Atheist:"Jo God me believe nahi karta",
+Agnostic:"Jo sure nahi hai God ke existence par",
+Theist:"Jo God me believe karta"
+},
+
+ansExplain:"Correct answer Agnostic hai kyunki agnostic God ke existence ko lekar uncertain hota hai."
+},
+
+{
+q:"One who speaks less in a forum.",
+opt:["Eccentric","Loquacious","Gabby","Reticent"],
+ans:"Reticent",
+
+explainQ:"Matlab aisa vyakti jo gathering ya forum me kam bolta hai.",
+
+optMeaning:{
+Eccentric:"Alag type ka / weird",
+Loquacious:"Bahut bolne wala",
+Gabby:"Zyada bakbak karne wala",
+Reticent:"Kam bolne wala / reserved"
+},
+
+ansExplain:"Correct answer Reticent hai kyunki jo kam bolta hai use reticent bolte hain."
+}
+
+
+
+];
+
+
+
+
+let current=0;
+let answers={};
+let time=1800;
+let interval;
+let submitted=false;
+
+function playSound(id){
+  document.getElementById(id).play();
+}
+
+function updateStats(){
+  let attempted = Object.keys(answers).length;
+  document.getElementById("stats").innerText =
+    `Attempted: ${attempted} / ${questions.length}`;
+}
+
+function loadQ(){
+  let q=questions[current];
+  document.getElementById("question").innerText="Q"+(current+1)+". "+q.q;
+
+  let optDiv=document.getElementById("options");
+  optDiv.innerHTML="";
+
+  q.opt.forEach(o=>{
+    let d=document.createElement("div");
+    d.className="option";
+    d.innerText=o;
+
+    if(answers[current]==o) d.classList.add("selected");
+
+    d.onclick=()=>{
+      if(submitted) return;
+
+      playSound("clickSound");
+      answers[current]=o;
+
+      document.querySelectorAll(".option")
+      .forEach(x=>x.classList.remove("selected"));
+
+      d.classList.add("selected");
+      document.getElementById("btn"+current).classList.add("attempted");
+
+      updateStats();
+    };
+
+    optDiv.appendChild(d);
+  });
+
+  if(submitted) review();
+}
+
+function showQuestionMeaning(){
+  let q=questions[current];
+  let box=document.getElementById("infoBox");
+  box.style.display="block";
+  box.innerHTML=`
+    <h3 style="color:#facc15;">Meaning of Question</h3>
+    <p>${q.explainQ}</p>
+  `;
+}
+
+function showOptionMeaning(){
+  let q=questions[current];
+  let box=document.getElementById("infoBox");
+  box.style.display="block";
+
+  box.innerHTML=`
+    <h3 style="color:#facc15;">Option Meaning</h3>
+    <ul>
+      ${q.opt.map(o=>`<li><b>${o}</b> → ${q.optMeaning[o]}</li>`).join("")}
+    </ul>
+  `;
+}
+
+function hideInfo(){
+  document.getElementById("infoBox").style.display="none";
+}
+
+function togglePanel(){
+  document.getElementById("panel").classList.toggle("hiddenPanel");
+}
+
+function review(){
+  let q=questions[current];
+
+  document.querySelectorAll(".option").forEach(opt=>{
+    opt.classList.remove("selected");
+
+    if(opt.innerText===q.ans){
+      opt.classList.add("correct");
+    }
+
+    if(
+      answers[current] &&
+      answers[current]!==q.ans &&
+      opt.innerText===answers[current]
+    ){
+      opt.classList.add("wrong");
+    }
+  });
+
+  let box=document.getElementById("infoBox");
+  box.style.display="block";
+  box.innerHTML=`
+    <h3 style="color:#22c55e;">Correct Answer</h3>
+    <p><b>Answer:</b> ${q.ans}</p>
+    <p>${q.ansExplain}</p>
+  `;
+}
+
+function createPanel(){
+  let p=document.getElementById("panel");
+
+  questions.forEach((_,i)=>{
+    let b=document.createElement("button");
+    b.innerText=i+1;
+    b.className="qbtn";
+    b.id="btn"+i;
+
+    b.onclick=()=>{
+      current=i;
+      loadQ();
+    };
+
+    p.appendChild(b);
+  });
+
+  updateStats();
+}
+
+function nextQ(){
+  if(current<questions.length-1){
+    current++;
+    loadQ();
+  }else{
+    submitQuiz();
+  }
+}
+
+function clearAns(){
+  if(!submitted){
+    delete answers[current];
+    document.getElementById("btn"+current).classList.remove("attempted");
+    updateStats();
+    loadQ();
+  }
+}
+
+function submitQuiz(){
+  submitted=true;
+  playSound("submitSound");
+  clearInterval(interval);
+
+  let c=0,w=0;
+
+  questions.forEach((q,i)=>{
+    let btn=document.getElementById("btn"+i);
+
+    if(answers[i]===q.ans){
+      c++;
+      btn.classList.add("rightAnswer");
+    }
+    else if(answers[i]){
+      w++;
+      btn.classList.add("wrongAnswer");
+    }
+  });
+
+  let score=c-(w*0.25);
+  let percent=(score/questions.length)*100;
+
+  document.getElementById("result").innerHTML=`
+    <h3>Score: ${score}</h3>
+    <p>Correct: ${c} | Wrong: ${w}</p>
+    <p>Percent: ${percent.toFixed(2)}%</p>
+  `;
+
+  loadQ();
+}
+
+function timerRun(){
+  interval=setInterval(()=>{
+    time--;
+
+    let m=Math.floor(time/60);
+    let s=time%60;
+
+    document.getElementById("timer").innerText=
+      `${m}:${s<10?"0":s}`;
+
+    if(time<=0) submitQuiz();
+  },1000);
+}
+
+createPanel();
+loadQ();
+timerRun();
+
+</script>
+</body>
+</html>
